@@ -51,7 +51,7 @@ function loadBundle() {
   vm.createContext(sandbox)
   vm.runInContext(source, sandbox, { filename: 'client.js' })
   assert.ok(registration, 'bundle registered a module loader entry')
-  assert.equal(registration.id, 'dsh-math-render')
+  assert.equal(registration.id, 'dsh-formula-render')
   return registration.factory(sandbox.require).__test
 }
 

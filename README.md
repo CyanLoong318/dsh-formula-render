@@ -1,4 +1,4 @@
-# dsh-math-render
+# dsh-formula-render
 
 让 DeepSeek Harness 的聊天界面正常显示 LaTeX 数学公式和化学方程式。
 
@@ -51,22 +51,22 @@ DSH 0.2.2-rc.5 的聊天渲染器有三个让人难受的地方：
 DSH：**设置 → 插件 → 添加插件**，粘贴：
 
 ```
-github:CyanLoong318/dsh-math-render
+github:CyanLoong318/dsh-formula-render
 ```
 
-等价写法：`git+https://github.com/CyanLoong318/dsh-math-render.git`
+等价写法：`git+https://github.com/CyanLoong318/dsh-formula-render.git`
 
 ### 2. 通过插件市场索引
 
 把下面这个地址加为插件市场索引（DSH 的插件市场支持自定义索引时）：
 
 ```
-https://raw.githubusercontent.com/CyanLoong318/dsh-math-render/main/plugin-market.json
+https://raw.githubusercontent.com/CyanLoong318/dsh-formula-render/main/plugin-market.json
 ```
 
 ### 3. 本地目录
 
-`git clone` 或下载 ZIP 解压后，在 **设置 → 插件 → 添加插件** 里选择该目录（`dsh-math-render`）。
+`git clone` 或下载 ZIP 解压后，在 **设置 → 插件 → 添加插件** 里选择该目录（`dsh-formula-render`）。
 
 安装完成后，左侧栏会出现 ∑「公式渲染」入口。要求 DSH `0.2.2-rc.5`（`< 0.3.0`）、Node `^22.19 || >=24`。npm 发行版尚未发布。
 

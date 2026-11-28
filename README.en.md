@@ -1,4 +1,4 @@
-# dsh-math-render
+# dsh-formula-render
 
 Make LaTeX math and chemistry render properly in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) chat UI.
 
@@ -51,22 +51,22 @@ Code spans and code fences are never touched.
 In DSH: **Settings → Plugins → Add plugin**, then paste:
 
 ```
-github:CyanLoong318/dsh-math-render
+github:CyanLoong318/dsh-formula-render
 ```
 
-Equivalent: `git+https://github.com/CyanLoong318/dsh-math-render.git`
+Equivalent: `git+https://github.com/CyanLoong318/dsh-formula-render.git`
 
 ### 2. Through a plugin-market index
 
 Add this URL as a plugin-market index (when your DSH build accepts custom indexes):
 
 ```
-https://raw.githubusercontent.com/CyanLoong318/dsh-math-render/main/plugin-market.json
+https://raw.githubusercontent.com/CyanLoong318/dsh-formula-render/main/plugin-market.json
 ```
 
 ### 3. Local directory
 
-`git clone` or unzip the archive, then pick the `dsh-math-render` directory in **Settings → Plugins → Add plugin**.
+`git clone` or unzip the archive, then pick the `dsh-formula-render` directory in **Settings → Plugins → Add plugin**.
 
 After installation a ∑ "Math rendering" entry appears in the left sidebar. Requires DSH `0.2.2-rc.5` (`< 0.3.0`) and Node `^22.19 || >=24`. No npm release yet.
 

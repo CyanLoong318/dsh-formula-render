@@ -25,7 +25,7 @@
   },
   "plugins": [
     {
-      "name": "dsh-math-render",
+      "name": "dsh-formula-render",
       "title": {
         "en": "Math rendering",
         "zh": "公式渲染"
@@ -36,9 +36,9 @@
       },
       "icon": "./icon.svg",
       "author": "CyanLoong",
-      "homepage": "https://github.com/CyanLoong318/dsh-math-render",
+      "homepage": "https://github.com/CyanLoong318/dsh-formula-render",
       "repository": {
-        "url": "https://github.com/CyanLoong318/dsh-math-render"
+        "url": "https://github.com/CyanLoong318/dsh-formula-render"
       },
       "metadata": {
         "category": "display",
@@ -51,7 +51,7 @@
           "publishTimestamp": 1795878252,
           "source": {
             "type": "git",
-            "url": "https://github.com/CyanLoong318/dsh-math-render",
+            "url": "https://github.com/CyanLoong318/dsh-formula-render",
             "commit": "70bf4901e362946e6563c2f654d78e3d894c0512"
           },
           "engines": {

@@ -1,4 +1,4 @@
-// dsh-math-render — client half.
+// dsh-formula-render — client half.
 //
 // Chat's Markdown renderer understands `\( … \)` and `\[ … \]` (and ```math
 // fences), but shows `$…$` / `$$…$$` as literal text. In `render` mode this
@@ -6,7 +6,7 @@
 // those delimiters before the built-in Markdown component parses the text; the
 // markup, labels, images, reasoning rows and file mentions stay the same.
 window.__ModuleLoader__.load({
-  id: 'dsh-math-render',
+  id: 'dsh-formula-render',
   factory: (require) => {
     const React = require('react')
     const primitives = require('@deepseek-ai/dsh-client-ui-primitives')
@@ -15,10 +15,10 @@ window.__ModuleLoader__.load({
     const { memo, useCallback, useMemo } = React
 
     const ENTRY_ID = 'math-render'
-    const STYLE_ID = 'dsh-math-render-style'
+    const STYLE_ID = 'dsh-formula-render-style'
     /** A keyed cell renders its lowest-priority occupant, so shadow with a negative rank. */
     const MODE_PRIORITY = -100
-    const MODE_KEY = 'dsh-math-render:mode'
+    const MODE_KEY = 'dsh-formula-render:mode'
 
     /** Remember the chosen mode locally so a page reload keeps the renderer. */
     function readStoredMode() {
@@ -913,7 +913,7 @@ window.__ModuleLoader__.load({
       const SettingsView = createSettingsView(t, setCellMode)
       ctx.effect(() => ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
         name: 'plugins.bundle.config',
-        key: 'dsh-math-render',
+        key: 'dsh-formula-render',
       }, SettingsView)), 'math-render: settings cell')
 
       // Shared mode API for the main panel and the sidebar entry.

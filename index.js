@@ -1,5 +1,5 @@
 /**
- * dsh-math-render — Host half.
+ * dsh-formula-render — Host half.
  *
  * Teaches the model the math syntax this build of the Web Chat renderer really
  * understands (`\(…\)`, `\[…\]`, ```math fences) instead of the `$…$` / `$$…$$`

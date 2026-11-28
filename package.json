@@ -1,5 +1,5 @@
 {
-  "name": "dsh-math-render",
+  "name": "dsh-formula-render",
   "version": "0.1.0",
   "description": "Show LaTeX math and chemistry in DeepSeek Harness Chat: guides the model to renderable delimiters, and can render $…$ and \\ce{…} in existing messages.",
   "type": "module",
@@ -48,13 +48,13 @@
   ],
   "author": "CyanLoong",
   "license": "MIT",
-  "homepage": "https://github.com/CyanLoong318/dsh-math-render",
+  "homepage": "https://github.com/CyanLoong318/dsh-formula-render",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CyanLoong318/dsh-math-render.git"
+    "url": "git+https://github.com/CyanLoong318/dsh-formula-render.git"
   },
   "bugs": {
-    "url": "https://github.com/CyanLoong318/dsh-math-render/issues"
+    "url": "https://github.com/CyanLoong318/dsh-formula-render/issues"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
