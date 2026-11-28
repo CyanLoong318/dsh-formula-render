@@ -44,13 +44,31 @@ DSH 0.2.2-rc.5 的聊天渲染器有三个让人难受的地方：
 
 代码块、行内代码里的内容一律不动。
 
-## 安装
+## 安装（三种方式，任选）
 
-1. 下载本仓库（`git clone` 或 ZIP 解压）。
-2. 打开 DSH：**设置 → 插件 → 添加插件**，选择本目录（`dsh-math-render`）。
-3. 安装完成后，左侧栏会出现 ∑「公式渲染」入口。
+### 1. 直接从 GitHub 安装（最快）
 
-要求 DSH `0.2.2-rc.5`（`< 0.3.0`）、Node `^22.19 || >=24`。
+DSH：**设置 → 插件 → 添加插件**，粘贴：
+
+```
+github:CyanLoong318/dsh-math-render
+```
+
+等价写法：`git+https://github.com/CyanLoong318/dsh-math-render.git`
+
+### 2. 通过插件市场索引
+
+把下面这个地址加为插件市场索引（DSH 的插件市场支持自定义索引时）：
+
+```
+https://raw.githubusercontent.com/CyanLoong318/dsh-math-render/main/plugin-market.json
+```
+
+### 3. 本地目录
+
+`git clone` 或下载 ZIP 解压后，在 **设置 → 插件 → 添加插件** 里选择该目录（`dsh-math-render`）。
+
+安装完成后，左侧栏会出现 ∑「公式渲染」入口。要求 DSH `0.2.2-rc.5`（`< 0.3.0`）、Node `^22.19 || >=24`。npm 发行版尚未发布。
 
 ## 卸载 / 关闭
 

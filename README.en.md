@@ -44,13 +44,31 @@ Both config fields are volatile: switching applies immediately, without restarti
 
 Code spans and code fences are never touched.
 
-## Install
+## Install (three options)
 
-1. Clone this repository (or unzip the archive).
-2. In DSH: **Settings → Plugins → Add plugin**, then pick this directory (`dsh-math-render`).
-3. A ∑ "Math rendering" entry appears in the left sidebar.
+### 1. Straight from GitHub (fastest)
 
-Requires DSH `0.2.2-rc.5` (`< 0.3.0`) and Node `^22.19 || >=24`.
+In DSH: **Settings → Plugins → Add plugin**, then paste:
+
+```
+github:CyanLoong318/dsh-math-render
+```
+
+Equivalent: `git+https://github.com/CyanLoong318/dsh-math-render.git`
+
+### 2. Through a plugin-market index
+
+Add this URL as a plugin-market index (when your DSH build accepts custom indexes):
+
+```
+https://raw.githubusercontent.com/CyanLoong318/dsh-math-render/main/plugin-market.json
+```
+
+### 3. Local directory
+
+`git clone` or unzip the archive, then pick the `dsh-math-render` directory in **Settings → Plugins → Add plugin**.
+
+After installation a ∑ "Math rendering" entry appears in the left sidebar. Requires DSH `0.2.2-rc.5` (`< 0.3.0`) and Node `^22.19 || >=24`. No npm release yet.
 
 ## Disable
 
