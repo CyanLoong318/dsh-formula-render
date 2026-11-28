@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "title": {
+    "en": "CyanLoong DSH plugins",
+    "zh": "CyanLoong 的 DSH 插件"
+  },
+  "description": {
+    "en": "Plugins for DeepSeek Harness, published from github.com/CyanLoong318.",
+    "zh": "DeepSeek Harness 插件，发布自 github.com/CyanLoong318。"
+  },
+  "metadata": {
+    "categories": {
+      "display": {
+        "title": { "en": "Display", "zh": "显示" }
+      }
+    },
+    "labels": {
+      "math": {
+        "title": { "en": "Math", "zh": "数学" }
+      },
+      "chemistry": {
+        "title": { "en": "Chemistry", "zh": "化学" }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-math-render",
+      "title": {
+        "en": "Math rendering",
+        "zh": "公式渲染"
+      },
+      "description": {
+        "en": "Renders LaTeX math and mhchem chemistry in Chat, including history: rewrites $…$ and $$…$$ blocks, escapes money dollars, converts \\ce{…} to plain TeX.",
+        "zh": "让聊天里的 LaTeX 公式与化学式正常显示，历史消息也生效：改写 $…$ 和多行 $$ 块、转义金额里的 $、把 \\ce{…} 转成普通 TeX。"
+      },
+      "icon": "./icon.svg",
+      "author": "CyanLoong",
+      "homepage": "https://github.com/CyanLoong318/dsh-math-render",
+      "repository": {
+        "url": "https://github.com/CyanLoong318/dsh-math-render"
+      },
+      "metadata": {
+        "category": "display",
+        "keywords": ["math", "latex", "katex", "chemistry", "mhchem"],
+        "labels": ["math", "chemistry"]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1795878252,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/CyanLoong318/dsh-math-render",
+            "commit": "70bf4901e362946e6563c2f654d78e3d894c0512"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
