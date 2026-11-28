@@ -52,7 +52,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/CyanLoong318/dsh-formula-render",
-            "commit": "7a07bf0fa7934c27a3284143db5fa32b73423675"
+            "commit": "bea65694dec6765d07d78a2a88b8ad870c527fa8"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
