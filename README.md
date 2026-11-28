@@ -100,7 +100,7 @@ math-render/
 npm test
 ```
 
-> 在 DSH 的沙箱里 `node --test test/` 会因为子进程管道被拒（EPERM）失败，可以直接 `node test/normalize.test.mjs`。
+> 在 DSH 的沙箱里 `npm test`（即 `node --test`）会因为子进程管道被拒（EPERM）失败，可以直接 `node test/normalize.test.mjs`。
 
 调试：浏览器控制台过滤 `[math-render]`。渲染器分四级降级注册（priority → children → 两者），失败时会打印每次被拒的选项。
 
