@@ -1,0 +1,66 @@
+{
+  "name": "dsh-math-render",
+  "version": "0.1.0",
+  "description": "Show LaTeX math and chemistry in DeepSeek Harness Chat: guides the model to renderable delimiters, and can render $…$ and \\ce{…} in existing messages.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ],
+      "external": [
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "latex",
+    "katex",
+    "math",
+    "chemistry",
+    "mhchem"
+  ],
+  "author": "CyanLoong",
+  "license": "MIT",
+  "homepage": "https://github.com/CyanLoong318/dsh-math-render",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CyanLoong318/dsh-math-render.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CyanLoong318/dsh-math-render/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

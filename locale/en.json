@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Math rendering",
+    "description": "Makes LaTeX math readable in Chat. Safe mode (default) adds one system-prompt section: the model writes formulas as \\( … \\) and \\[ … \\] instead of $…$ / $$…$$, which this build shows literally, and avoids \\ce{…} for chemistry. Thorough mode re-registers the built-in assistant message renderer and rewrites $…$ / $$…$$ into the delimiters Chat already renders, so older messages and imported transcripts display too; it also converts mhchem \\ce{…} into plain TeX, because the bundled KaTeX has no mhchem extension. It imports the built-in Markdown component and can break after a Harness upgrade. Switch the mode on the “Math rendering” page in the left sidebar (the same switch also appears on this plugin's page under Settings → Plugins). Turning the plugin off removes the guidance and restores the original renderer immediately."
+  }
+}
