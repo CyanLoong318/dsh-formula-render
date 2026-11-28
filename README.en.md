@@ -44,9 +44,19 @@ Both config fields are volatile: switching applies immediately, without restarti
 
 Code spans and code fences are never touched.
 
-## Install (three options)
+## Install (four options)
 
-### 1. Straight from GitHub (fastest)
+### 1. npm (fastest)
+
+Pick the package by name in **Settings → Plugins → Add plugin**, or run:
+
+```
+dsh plugin add dsh-formula-render
+```
+
+On a slow network the plugin manager falls back to the `registry.npmmirror.com` mirror automatically.
+
+### 2. Straight from GitHub
 
 In DSH: **Settings → Plugins → Add plugin**, then paste:
 
@@ -56,7 +66,7 @@ github:CyanLoong318/dsh-formula-render
 
 Equivalent: `git+https://github.com/CyanLoong318/dsh-formula-render.git`
 
-### 2. Through a plugin-market index
+### 3. Through a plugin-market index
 
 Add this URL as a plugin-market index (when your DSH build accepts custom indexes):
 
@@ -64,7 +74,7 @@ Add this URL as a plugin-market index (when your DSH build accepts custom indexe
 https://raw.githubusercontent.com/CyanLoong318/dsh-formula-render/main/plugin-market.json
 ```
 
-### 3. Local directory
+### 4. Local directory
 
 `git clone` or unzip the archive, then pick the `dsh-formula-render` directory in **Settings → Plugins → Add plugin**.
 

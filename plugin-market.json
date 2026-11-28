@@ -48,11 +48,9 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1795878252,
+          "publishTimestamp": 1795879361,
           "source": {
-            "type": "git",
-            "url": "https://github.com/CyanLoong318/dsh-formula-render",
-            "commit": "bea65694dec6765d07d78a2a88b8ad870c527fa8"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"

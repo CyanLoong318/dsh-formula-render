@@ -44,9 +44,19 @@ DSH 0.2.2-rc.5 的聊天渲染器有三个让人难受的地方：
 
 代码块、行内代码里的内容一律不动。
 
-## 安装（三种方式，任选）
+## 安装（四种方式，任选）
 
-### 1. 直接从 GitHub 安装（最快）
+### 1. npm（最快）
+
+在 **设置 → 插件 → 添加插件** 里填包名，或用命令行：
+
+```
+dsh plugin add dsh-formula-render
+```
+
+国内网络访问 registry.npmjs.org 慢的话，插件管理器会自动回退到 `registry.npmmirror.com` 镜像。
+
+### 2. 直接从 GitHub 安装
 
 DSH：**设置 → 插件 → 添加插件**，粘贴：
 
@@ -56,7 +66,7 @@ github:CyanLoong318/dsh-formula-render
 
 等价写法：`git+https://github.com/CyanLoong318/dsh-formula-render.git`
 
-### 2. 通过插件市场索引
+### 3. 通过插件市场索引
 
 把下面这个地址加为插件市场索引（DSH 的插件市场支持自定义索引时）：
 
@@ -64,7 +74,7 @@ github:CyanLoong318/dsh-formula-render
 https://raw.githubusercontent.com/CyanLoong318/dsh-formula-render/main/plugin-market.json
 ```
 
-### 3. 本地目录
+### 4. 本地目录
 
 `git clone` 或下载 ZIP 解压后，在 **设置 → 插件 → 添加插件** 里选择该目录（`dsh-formula-render`）。
 
