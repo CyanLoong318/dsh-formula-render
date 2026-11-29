@@ -1,6 +1,6 @@
 {
   "name": "dsh-formula-render",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Show LaTeX math and chemistry in DeepSeek Harness Chat: guides the model to renderable delimiters, and can render $…$ and \\ce{…} in existing messages.",
   "type": "module",
   "main": "./index.js",

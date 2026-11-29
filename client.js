@@ -551,7 +551,8 @@ window.__ModuleLoader__.load({
       'mode.bothName': 'safe + thorough',
       'page.title': 'Math rendering',
       'page.subtitle': 'Choose how the chat renderer treats LaTeX formulas.',
-      'page.status.on': 'Status: thorough mode is on — Chat renders $…$ with this plugin.',
+      'page.status.render': 'Status: thorough mode is on — Chat renders $…$ with this plugin.',
+      'page.status.both': 'Status: safe + thorough is on — Chat renders $…$ with this plugin, and new answers also follow the prompt guidance.',
       'page.status.off': 'Status: safe mode — the built-in chat renderer is untouched.',
       'page.status.failed': 'Status: the renderer is not registered — the built-in renderer still wins. Reload the page, or tell the plugin author.',
       'page.preview.label': 'Preview',
@@ -573,7 +574,8 @@ window.__ModuleLoader__.load({
       'mode.bothName': '稳妥 + 彻底',
       'page.title': '公式渲染',
       'page.subtitle': '选择聊天渲染器怎么处理 LaTeX 公式。',
-      'page.status.on': '状态：彻底模式生效中 —— 聊天用本插件渲染 $…$。',
+      'page.status.render': '状态：彻底模式生效中 —— 聊天用本插件渲染 $…$。',
+      'page.status.both': '状态：两者都开生效中 —— 聊天用本插件渲染 $…$，新回答也按系统提示写公式。',
       'page.status.off': '状态：稳妥模式 —— 内置聊天渲染器未改动。',
       'page.status.failed': '状态：渲染器没注册上 —— 内置渲染器还在生效。刷新页面再试，或把这个提示发给插件作者。',
       'page.preview.label': '预览',
@@ -597,7 +599,7 @@ window.__ModuleLoader__.load({
         const [failed, setFailed] = React.useState(false)
         const change = (event) => {
           const next = event.target.value
-          setCellMode(next)
+          setCellMode(next, true)
           setBusy(true)
           setFailed(false)
           Promise.resolve(form.mutate([{ op: 'set', path: ['mode'], value: next }], state.revision))
@@ -700,7 +702,7 @@ window.__ModuleLoader__.load({
             className: 'mr-status',
             'data-on': active ? '' : undefined,
             'data-failed': !active && (mode === 'render' || mode === 'both') ? '' : undefined,
-          }, active ? t('page.status.on')
+          }, active ? t(mode === 'both' ? 'page.status.both' : 'page.status.render')
             : (mode === 'render' || mode === 'both' ? t('page.status.failed') : t('page.status.off'))),
           h('section', { className: 'mr-preview' },
             h('div', { className: 'mr-preview-label' }, t('page.preview.label')),
@@ -784,6 +786,7 @@ window.__ModuleLoader__.load({
       // the renderer follows the user's choice even when no config form mirrors
       // the entry's namespace. The mirror also survives a page reload.
       let cellMode = readStoredMode()
+      let userChosen = false
       let registration
       let fenceRegistration
       let lastError
@@ -803,7 +806,19 @@ window.__ModuleLoader__.load({
         }
         return undefined
       }
-      const mode = () => readForms() ?? cellMode ?? 'prompt'
+      const mode = () => {
+        // Until the reader picks a mode, the Host value wins (it survives a
+        // reinstall); afterwards the reader's own choice is authoritative, so a
+        // slow or refused form write cannot freeze the panel.
+        if (!userChosen) {
+          const fromForms = readForms()
+          if (fromForms !== undefined && fromForms !== cellMode) {
+            cellMode = fromForms
+            storeMode(fromForms)
+          }
+        }
+        return cellMode ?? 'prompt'
+      }
       const wantsRender = () => {
         const current = mode()
         return current === 'render' || current === 'both'
@@ -826,11 +841,17 @@ window.__ModuleLoader__.load({
         }
       }
       const onConfigChange = () => {
+        // Bound to the form subscriptions only: notifying a listener that is
+        // itself a notifier recursed until the stack overflowed.
         notify()
         sync()
       }
-      const setCellMode = (next) => {
-        if (next === cellMode) return
+      const setCellMode = (next, chosen = false) => {
+        if (chosen) userChosen = true
+        if (next === cellMode) {
+          notify()
+          return
+        }
         cellMode = next
         storeMode(next)
         notify()
@@ -922,15 +943,26 @@ window.__ModuleLoader__.load({
         return () => { modeListeners.delete(listener) }
       }
       const setMode = (next) => {
-        setCellMode(next)
+        const previous = cellMode
+        setCellMode(next, true)
         for (const form of forms) {
           try {
             const snapshot = form.getSnapshot()
-            if (snapshot && snapshot.writable) return Promise.resolve(form.set('mode', next)).catch(() => false)
+            if (snapshot && snapshot.writable) {
+              return Promise.resolve(form.set('mode', next)).then((accepted) => {
+                if (accepted) return true
+                setCellMode(previous ?? 'prompt')
+                return false
+              }, () => {
+                setCellMode(previous ?? 'prompt')
+                return false
+              })
+            }
           } catch {
             // Try the next candidate namespace.
           }
         }
+        setCellMode(previous ?? 'prompt')
         return Promise.resolve(false)
       }
       const api = {
@@ -965,10 +997,8 @@ window.__ModuleLoader__.load({
             }
           }
         }
-        modeListeners.add(onConfigChange)
         sync()
         return () => {
-          modeListeners.delete(onConfigChange)
           for (const unsubscribe of subscriptions) unsubscribe()
           if (registration !== undefined) {
             const off = registration
